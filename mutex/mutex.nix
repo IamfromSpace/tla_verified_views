@@ -68,6 +68,40 @@ let
       fi
       '';
 
+  process_view_implements_resting_process_view =
+    runCommand
+      "process_view_implements_resting_process_view"
+      {
+        buildInputs = [ tlaplus18 ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=resting_process_view.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./resting_process_view.tla} $SPEC
+      cp -L ${./process_view.tla} process_view.tla
+      mkdir -p $out/share
+      tlc $SPEC -config ${./process_view_implements_resting_process_view.cfg} -workers $WORKERS | tee $out/share/process_view_implements_resting_process_view.log
+      '';
+
+  process_view_graph =
+    runCommand
+      "process_view_graph"
+      {
+        buildInputs = [ tlaplus18 ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=resting_process_view.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./resting_process_view.tla} $SPEC
+      cp -L ${./process_view.tla} process_view.tla
+      mkdir -p $out/share
+      tlc $SPEC -config ${./process_view_graph.cfg} -workers $WORKERS -dump dot,actionlabels $out/share/process_view.dot | tee $out/share/process_view_graph.log
+      '';
+
 in
   symlinkJoin
     { name = "all_specs";
@@ -75,5 +109,7 @@ in
         [ mutex_implements_process_view
           process_view_implements_mutex
           incorrect_mutex_violates_process_view
+          process_view_implements_resting_process_view
+          process_view_graph
         ];
     }
