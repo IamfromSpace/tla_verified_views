@@ -1,6 +1,6 @@
 {
   runCommand,
-  tlaplus,
+  tlaplus18,
   fetchurl,
   symlinkJoin,
 }:
@@ -26,7 +26,7 @@ let
     runCommand
       "two_phase_implements_tcommit"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
@@ -44,7 +44,7 @@ let
     runCommand
       "two_phase_implements_tm_vote_count"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
@@ -64,7 +64,7 @@ let
     runCommand
       "tm_vote_count_implements_two_phase"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail

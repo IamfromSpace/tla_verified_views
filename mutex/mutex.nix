@@ -1,6 +1,6 @@
 {
   runCommand,
-  tlaplus,
+  tlaplus18,
   symlinkJoin,
 }:
 let
@@ -8,7 +8,7 @@ let
     runCommand
       "mutex_implements_process_view"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
@@ -27,7 +27,7 @@ let
     runCommand
       "process_view_implements_mutex"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
@@ -46,7 +46,7 @@ let
     runCommand
       "incorrect_mutex_violates_process_view"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail

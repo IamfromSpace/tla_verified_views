@@ -1,6 +1,6 @@
 {
   runCommand,
-  tlaplus,
+  tlaplus18,
   fetchurl,
   symlinkJoin,
 }:
@@ -16,7 +16,7 @@ let
     runCommand
       "twenty_four_hour_clock_implements_hour_graph"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
@@ -35,7 +35,7 @@ let
     runCommand
       "hour_graph_implements_twenty_four_hour_clock"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
@@ -54,7 +54,7 @@ let
     runCommand
       "minute_clock_implements_hour_graph"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
@@ -73,7 +73,7 @@ let
     runCommand
       "hour_graph_implements_minute_clock"
       {
-        buildInputs = [ tlaplus ];
+        buildInputs = [ tlaplus18 ];
       }
       ''
       set -euo pipefail
