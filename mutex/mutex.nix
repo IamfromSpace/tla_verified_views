@@ -1,0 +1,79 @@
+{
+  runCommand,
+  tlaplus,
+  symlinkJoin,
+}:
+let
+  mutex_implements_process_view =
+    runCommand
+      "mutex_implements_process_view"
+      {
+        buildInputs = [ tlaplus ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=mutex_implements_process_view.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./mutex_implements_process_view.tla} $SPEC
+      cp -L ${./mutex_with_frame.tla} mutex_with_frame.tla
+      cp -L ${./mutex.tla} mutex.tla
+      cp -L ${./process_view.tla} process_view.tla
+      mkdir -p $out/share
+      tlc $SPEC -config ${./mutex_implements_process_view.cfg} -workers $WORKERS | tee $out/share/$SPEC.log
+      '';
+
+  process_view_implements_mutex =
+    runCommand
+      "process_view_implements_mutex"
+      {
+        buildInputs = [ tlaplus ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=process_view_implements_mutex.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./process_view_implements_mutex.tla} $SPEC
+      cp -L ${./process_view.tla} process_view.tla
+      cp -L ${./mutex_with_frame.tla} mutex_with_frame.tla
+      cp -L ${./mutex.tla} mutex.tla
+      mkdir -p $out/share
+      tlc $SPEC -config ${./process_view_implements_mutex.cfg} -workers $WORKERS | tee $out/share/$SPEC.log
+      '';
+
+  incorrect_mutex_violates_process_view =
+    runCommand
+      "incorrect_mutex_violates_process_view"
+      {
+        buildInputs = [ tlaplus ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=mutex_implements_process_view.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./mutex_implements_process_view.tla} $SPEC
+      cp -L ${./mutex_with_frame.tla} mutex_with_frame.tla
+      cp -L ${./mutex.tla} mutex.tla
+      cp -L ${./process_view.tla} process_view.tla
+      mkdir -p $out/share
+      LOG=$out/share/incorrect_mutex_violates_process_view.log
+      EXIT=0
+      tlc $SPEC -config ${./incorrect_mutex_implements_process_view.cfg} -workers $WORKERS > $LOG || EXIT=$?
+      cat $LOG
+      if [ $EXIT -ne 13 ]; then
+        echo "expected TLC to exit 13 (temporal property violated), got $EXIT"
+        exit 1
+      fi
+      '';
+
+in
+  symlinkJoin
+    { name = "all_specs";
+      paths =
+        [ mutex_implements_process_view
+          process_view_implements_mutex
+          incorrect_mutex_violates_process_view
+        ];
+    }
