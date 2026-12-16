@@ -52,7 +52,7 @@ let
       SPEC=two_phase_implements_tm_vote_count.tla
       WORKERS=$(( $(nproc) * 3 / 4 ))
       cp -L ${./two_phase_implements_tm_vote_count.tla} $SPEC
-      cp -L ${./two_phase_with_frame.tla} two_phase_with_frame.tla
+      cp -L ${./two_phase_with_tm_vote_count_frame.tla} two_phase_with_tm_vote_count_frame.tla
       cp -L ${./tm_vote_count.tla} tm_vote_count.tla
       cp -L ${two_phase} TwoPhase.tla
       cp -L ${t_commit} TCommit.tla
@@ -73,7 +73,7 @@ let
       WORKERS=$(( $(nproc) * 3 / 4 ))
       cp -L ${./tm_vote_count_implements_two_phase.tla} $SPEC
       cp -L ${./tm_vote_count.tla} tm_vote_count.tla
-      cp -L ${./two_phase_with_frame.tla} two_phase_with_frame.tla
+      cp -L ${./two_phase_with_tm_vote_count_frame.tla} two_phase_with_tm_vote_count_frame.tla
       cp -L ${two_phase} TwoPhase.tla
       cp -L ${t_commit} TCommit.tla
       cp -L ${stuttering} Stuttering.tla

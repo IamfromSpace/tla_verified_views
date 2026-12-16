@@ -1,4 +1,4 @@
----- MODULE two_phase_with_frame ----
+---- MODULE two_phase_with_tm_vote_count_frame ----
 
 EXTENDS TwoPhase, FiniteSets
 

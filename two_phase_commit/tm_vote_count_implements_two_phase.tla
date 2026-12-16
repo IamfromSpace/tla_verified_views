@@ -35,7 +35,7 @@ Msgs ==
       \cup (IF tmState = "committed" THEN { [type |-> "Commit"] } ELSE {})
       \cup (IF tmState = "aborted" THEN { [type |-> "Abort"] } ELSE {})
 
-Framed == INSTANCE two_phase_with_frame WITH
+Framed == INSTANCE two_phase_with_tm_vote_count_frame WITH
     rmState <- [rm \in RM |-> IF rm \in Prepared THEN "prepared" ELSE "working"],
     tmPrepared <- Received,
     msgs <- Msgs
