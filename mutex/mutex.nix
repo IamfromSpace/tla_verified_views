@@ -42,9 +42,9 @@ let
       tlc $SPEC -config ${./process_view_implements_mutex.cfg} -workers $WORKERS | tee $out/share/$SPEC.log
       '';
 
-  incorrect_mutex_violates_process_view =
+  incorrect_mutex_implements_process_view_failure =
     runCommand
-      "incorrect_mutex_violates_process_view"
+      "incorrect_mutex_implements_process_view_failure"
       {
         buildInputs = [ tlaplus18 ];
       }
@@ -58,9 +58,9 @@ let
       cp -L ${./mutex.tla} mutex.tla
       cp -L ${./process_view.tla} process_view.tla
       mkdir -p $out/share
-      LOG=$out/share/incorrect_mutex_violates_process_view.log
+      LOG=$out/share/incorrect_mutex_implements_process_view_failure.log
       EXIT=0
-      tlc $SPEC -config ${./incorrect_mutex_implements_process_view.cfg} -workers $WORKERS > $LOG || EXIT=$?
+      tlc $SPEC -config ${./incorrect_mutex_implements_process_view_failure.cfg} -workers $WORKERS > $LOG || EXIT=$?
       cat $LOG
       if [ $EXIT -ne 13 ]; then
         echo "expected TLC to exit 13 (temporal property violated), got $EXIT"
@@ -108,7 +108,7 @@ in
       paths =
         [ mutex_implements_process_view
           process_view_implements_mutex
-          incorrect_mutex_violates_process_view
+          incorrect_mutex_implements_process_view_failure
           process_view_implements_resting_process_view
           process_view_graph
         ];
