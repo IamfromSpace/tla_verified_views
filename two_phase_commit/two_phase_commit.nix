@@ -125,6 +125,47 @@ let
       fi
       '';
 
+  two_phase_implements_single_rm =
+    runCommand
+      "two_phase_implements_single_rm"
+      {
+        buildInputs = [ tlaplus18 ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=two_phase_implements_single_rm.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./two_phase_implements_single_rm.tla} $SPEC
+      cp -L ${./two_phase_with_single_rm_frame.tla} two_phase_with_single_rm_frame.tla
+      cp -L ${./single_rm.tla} single_rm.tla
+      cp -L ${two_phase} TwoPhase.tla
+      cp -L ${t_commit} TCommit.tla
+      mkdir -p $out/share
+      tlc $SPEC -config ${./two_phase_implements_single_rm.cfg} -workers $WORKERS | tee $out/share/$SPEC.log
+      '';
+
+  single_rm_implements_two_phase =
+    runCommand
+      "single_rm_implements_two_phase"
+      {
+        buildInputs = [ tlaplus18 ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=single_rm_implements_two_phase.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./single_rm_implements_two_phase.tla} $SPEC
+      cp -L ${./single_rm.tla} single_rm.tla
+      cp -L ${./two_phase_with_single_rm_frame.tla} two_phase_with_single_rm_frame.tla
+      cp -L ${two_phase} TwoPhase.tla
+      cp -L ${t_commit} TCommit.tla
+      cp -L ${stuttering} Stuttering.tla
+      mkdir -p $out/share
+      tlc $SPEC -config ${./single_rm_implements_two_phase.cfg} -workers $WORKERS | tee $out/share/$SPEC.log
+      '';
+
 in
   symlinkJoin
     { name = "all_specs";
@@ -134,5 +175,7 @@ in
           tm_vote_count_implements_two_phase
           two_phase_implements_rm_prep_or_commit_count
           rm_prep_or_commit_count_decrement_disallows_commit_failure
+          two_phase_implements_single_rm
+          single_rm_implements_two_phase
         ];
     }
