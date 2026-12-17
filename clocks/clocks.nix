@@ -153,6 +153,72 @@ let
       fi
       '';
 
+  twelve_hour_clock_implements_fully_connected_clock =
+    runCommand
+      "twelve_hour_clock_implements_fully_connected_clock"
+      {
+        buildInputs = [ tlaplus18 ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=twelve_hour_clock_implements_fully_connected_clock.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./twelve_hour_clock_implements_fully_connected_clock.tla} $SPEC
+      cp -L ${./twelve_hour_clock.tla} twelve_hour_clock.tla
+      cp -L ${./fully_connected_clock.tla} fully_connected_clock.tla
+      mkdir -p $out/share
+      tlc $SPEC -config ${./twelve_hour_clock_implements_fully_connected_clock.cfg} -workers $WORKERS | tee $out/share/$SPEC.log
+      '';
+
+  fully_connected_clock_implements_twelve_hour_clock_failure =
+    runCommand
+      "fully_connected_clock_implements_twelve_hour_clock_failure"
+      {
+        buildInputs = [ tlaplus18 ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=fully_connected_clock_implements_twelve_hour_clock_failure.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./fully_connected_clock_implements_twelve_hour_clock_failure.tla} $SPEC
+      cp -L ${./fully_connected_clock.tla} fully_connected_clock.tla
+      cp -L ${./twelve_hour_clock.tla} twelve_hour_clock.tla
+      mkdir -p $out/share
+      LOG=$out/share/$SPEC.log
+      EXIT=0
+      tlc $SPEC -config ${./fully_connected_clock_implements_twelve_hour_clock_failure.cfg} -workers $WORKERS > $LOG || EXIT=$?
+      cat $LOG
+      if [ $EXIT -ne 13 ]; then
+        echo "expected TLC to exit 13 (ImplementsTwelveHourClock violated), got $EXIT"
+        exit 1
+      fi
+      '';
+
+  fully_connected_clock_increases_unless_twelve_failure =
+    runCommand
+      "fully_connected_clock_increases_unless_twelve_failure"
+      {
+        buildInputs = [ tlaplus18 ];
+      }
+      ''
+      set -euo pipefail
+
+      SPEC=fully_connected_clock.tla
+      WORKERS=$(( $(nproc) * 3 / 4 ))
+      cp -L ${./fully_connected_clock.tla} $SPEC
+      mkdir -p $out/share
+      LOG=$out/share/fully_connected_clock_increases_unless_twelve_failure.log
+      EXIT=0
+      tlc $SPEC -config ${./fully_connected_clock_increases_unless_twelve_failure.cfg} -workers $WORKERS > $LOG || EXIT=$?
+      cat $LOG
+      if [ $EXIT -ne 13 ]; then
+        echo "expected TLC to exit 13 (IncreasesUnlessTwelve violated), got $EXIT"
+        exit 1
+      fi
+      '';
+
 in
   symlinkJoin
     { name = "all_specs";
@@ -164,5 +230,8 @@ in
           twelve_hour_clock_implements_figure_eight
           twelve_hour_clock_cannot_complete_spurious_trace
           figure_eight_cannot_complete_spurious_trace_failure
+          twelve_hour_clock_implements_fully_connected_clock
+          fully_connected_clock_implements_twelve_hour_clock_failure
+          fully_connected_clock_increases_unless_twelve_failure
         ];
     }
