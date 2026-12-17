@@ -1,10 +1,10 @@
----- MODULE hour_graph_implements_minute_clock ----
+---- MODULE twelve_hour_clock_implements_minute_clock ----
 
-EXTENDS hour_graph
+EXTENDS twelve_hour_clock
 
 VARIABLE s
 
-vars == graphed_hour
+vars == hour
 
 S == INSTANCE Stuttering
 
@@ -17,12 +17,11 @@ AuxSpec == AuxInit /\ [][AuxNext]_<<vars, s>>
 
 ASSUME S!AltStutterConstantCondition(1..59, 59, LAMBDA minute : minute + 1)
 
-ImplementsHourGraph == Spec
+ImplementsTwelveHourClock == Spec
 
 Framed == INSTANCE minute_clock_with_frame WITH
-    hour <- graphed_hour,
     minute <- IF s = S!top THEN 0 ELSE s.val,
-    obs_graphed_hour <- graphed_hour
+    obs_hour <- hour
 
 ImplementsMinuteClock == Framed!FramedSpec
 

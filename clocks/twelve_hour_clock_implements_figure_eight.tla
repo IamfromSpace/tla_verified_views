@@ -1,6 +1,6 @@
----- MODULE hour_graph_implements_figure_eight ----
+---- MODULE twelve_hour_clock_implements_figure_eight ----
 
-EXTENDS hour_graph_with_frame
+EXTENDS twelve_hour_clock_with_frame
 
 FigureEight == INSTANCE figure_eight WITH hour <- obs_hour
 

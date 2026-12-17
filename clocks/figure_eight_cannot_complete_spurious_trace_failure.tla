@@ -13,7 +13,7 @@ TraceSpec ==
     /\ TraceValidator!Init(Init)
     /\ [][TraceValidator!Next(Next)]_<<hour, stepIndex>>
 
-\* False for the figure eight, though the hour graph satisfies it.
+\* False for the figure eight, though the twelve hour clock satisfies it.
 CannotCompleteSpuriousTrace == ~TraceValidator!Completed
 
 ====
