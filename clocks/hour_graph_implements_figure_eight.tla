@@ -2,7 +2,7 @@
 
 EXTENDS hour_graph_with_frame
 
-FigureEight == INSTANCE figure_eight
+FigureEight == INSTANCE figure_eight WITH hour <- obs_hour
 
 ImplementsFigureEight == FigureEight!Spec
 

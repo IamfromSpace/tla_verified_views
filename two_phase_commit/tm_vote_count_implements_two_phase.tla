@@ -38,7 +38,8 @@ Msgs ==
 Framed == INSTANCE two_phase_with_tm_vote_count_frame WITH
     rmState <- [rm \in RM |-> IF rm \in Prepared THEN "prepared" ELSE "working"],
     tmPrepared <- Received,
-    msgs <- Msgs
+    msgs <- Msgs,
+    obs_count <- count
 
 ImplementsTwoPhase == Framed!FramedSpec
 ====

@@ -21,7 +21,8 @@ ImplementsHourGraph == Spec
 
 Framed == INSTANCE minute_clock_with_frame WITH
     hour <- graphed_hour,
-    minute <- IF s = S!top THEN 0 ELSE s.val
+    minute <- IF s = S!top THEN 0 ELSE s.val,
+    obs_graphed_hour <- graphed_hour
 
 ImplementsMinuteClock == Framed!FramedSpec
 

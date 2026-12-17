@@ -14,7 +14,8 @@ AuxSpec == AuxInit /\ [][AuxNext]_<<graphed_hour, pm>>
 ImplementsHourGraph == Spec
 
 Framed == INSTANCE twenty_four_hour_clock_with_frame WITH
-    hour <- (graphed_hour % 12) + (IF pm THEN 12 ELSE 0)
+    hour <- (graphed_hour % 12) + (IF pm THEN 12 ELSE 0),
+    obs_graphed_hour <- graphed_hour
 
 ImplementsTwentyFourHourClock == Framed!FramedSpec
 

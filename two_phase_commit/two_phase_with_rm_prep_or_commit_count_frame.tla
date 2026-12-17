@@ -4,7 +4,7 @@ EXTENDS TwoPhase, FiniteSets
 
 CONSTANTS AllAborted, InProgress, AllCommitted
 
-VARIABLES state, rmPrepOrCommitCount
+VARIABLES obs_state, obs_rmPrepOrCommitCount
 
 ObservedState ==
     CASE \A rm \in RM : rmState[rm] = "aborted" -> AllAborted
@@ -16,13 +16,13 @@ ObservedRMPrepOrCommitCount ==
 
 FramedNext ==
     /\ TPNext
-    /\ state' = ObservedState'
-    /\ rmPrepOrCommitCount' = ObservedRMPrepOrCommitCount'
+    /\ obs_state' = ObservedState'
+    /\ obs_rmPrepOrCommitCount' = ObservedRMPrepOrCommitCount'
 
 FramedSpec ==
     /\ TPInit
-    /\ state = ObservedState
-    /\ rmPrepOrCommitCount = ObservedRMPrepOrCommitCount
-    /\ [][FramedNext]_<<rmState, tmState, tmPrepared, msgs, state, rmPrepOrCommitCount>>
+    /\ obs_state = ObservedState
+    /\ obs_rmPrepOrCommitCount = ObservedRMPrepOrCommitCount
+    /\ [][FramedNext]_<<rmState, tmState, tmPrepared, msgs, obs_state, obs_rmPrepOrCommitCount>>
 
 ====

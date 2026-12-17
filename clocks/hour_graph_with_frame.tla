@@ -4,14 +4,14 @@ EXTENDS hour_graph
 
 CONSTANT ThreeOrNine
 
-VARIABLE hour
+VARIABLE obs_hour
 
 ObservedHour == IF graphed_hour \in { 3, 9 } THEN ThreeOrNine ELSE graphed_hour
 
-FramedInit == Init /\ hour = ObservedHour
+FramedInit == Init /\ obs_hour = ObservedHour
 
-FramedNext == Next /\ hour' = ObservedHour'
+FramedNext == Next /\ obs_hour' = ObservedHour'
 
-FramedSpec == FramedInit /\ [][FramedNext]_<<graphed_hour, hour>>
+FramedSpec == FramedInit /\ [][FramedNext]_<<graphed_hour, obs_hour>>
 
 ====

@@ -2,7 +2,7 @@
 
 EXTENDS mutex_with_frame
 
-ProcessView == INSTANCE process_view
+ProcessView == INSTANCE process_view WITH state <- obs_state
 
 ImplementsProcessView == ProcessView!Spec
 

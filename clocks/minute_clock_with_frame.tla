@@ -2,12 +2,12 @@
 
 EXTENDS minute_clock
 
-VARIABLE graphed_hour
+VARIABLE obs_graphed_hour
 
 GraphedHour == hour
 
 FramedSpec ==
-    /\ Init /\ graphed_hour = GraphedHour
-    /\ [][Next /\ graphed_hour' = GraphedHour']_<<hour, minute, graphed_hour>>
+    /\ Init /\ obs_graphed_hour = GraphedHour
+    /\ [][Next /\ obs_graphed_hour' = GraphedHour']_<<hour, minute, obs_graphed_hour>>
 
 ====

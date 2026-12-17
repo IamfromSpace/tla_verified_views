@@ -2,12 +2,12 @@
 
 EXTENDS TwoPhase, FiniteSets
 
-VARIABLE count
+VARIABLE obs_count
 
 ObservedCount == Cardinality(tmPrepared)
 
 FramedSpec ==
-    /\ TPInit /\ count = ObservedCount
-    /\ [][TPNext /\ count' = ObservedCount']_<<rmState, tmState, tmPrepared, msgs, count>>
+    /\ TPInit /\ obs_count = ObservedCount
+    /\ [][TPNext /\ obs_count' = ObservedCount']_<<rmState, tmState, tmPrepared, msgs, obs_count>>
 
 ====

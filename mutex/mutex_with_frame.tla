@@ -2,18 +2,18 @@
 
 EXTENDS mutex
 
-VARIABLE state
+VARIABLE obs_state
 
 ObservedState == process_states[0]
 
 FramedSpec ==
-    /\ Init /\ state = ObservedState
-    /\ [][Next /\ state' = ObservedState']_<<process_states, state>>
+    /\ Init /\ obs_state = ObservedState
+    /\ [][Next /\ obs_state' = ObservedState']_<<process_states, obs_state>>
     /\ Fairness
 
 FramedIncorrectSpec ==
-    /\ Init /\ state = ObservedState
-    /\ [][Next /\ state' = ObservedState']_<<process_states, state>>
+    /\ Init /\ obs_state = ObservedState
+    /\ [][Next /\ obs_state' = ObservedState']_<<process_states, obs_state>>
     /\ IncorrectFairness
 
 ====
